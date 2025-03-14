@@ -16,7 +16,7 @@ exercism/
 # Work stuff
 .jira/
 github-copilot/
-hs/
+work/
 nvim/lua/moorej/lazy/copilot.lua
 
 # OS Junk

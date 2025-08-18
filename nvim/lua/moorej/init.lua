@@ -1,5 +1,6 @@
 require("moorej.set")
 require("moorej.remap_pre")
+require("moorej.virtual_text")
 
 require("moorej.lazy_init")
 

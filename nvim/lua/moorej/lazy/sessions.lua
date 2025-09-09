@@ -17,11 +17,14 @@ return {
 					require("lualine").refresh()
 				end,
 			},
+            session_lens = {
+                load_on_setup = true,
+            },
 		})
 		vim.keymap.set(
 			"n",
 			"<leader>ss",
-			require("auto-session.session-lens").search_session,
+            "<cmd>AutoSession search<cr>",
 			{ desc = "Show sessions" }
 		)
 	end,

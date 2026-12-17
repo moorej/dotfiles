@@ -1,3 +1,6 @@
+#add weston to path
+export PATH=$PATH:/Applications/WezTerm.app/Contents/MacOS
+
 eval "$(/opt/homebrew/bin/brew shellenv)"
 source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 #
@@ -17,7 +20,9 @@ source $HOME/.config/zsh/omz.zsh
 
 # Load all the work zsh config files
 if [ -d ~/.config/work ]; then
-    source ~/.config/work/*.zsh
+    for file in ~/.config/work/*.zsh; do    
+        source $file
+    done
 fi
 
 # Load all the global zsh config files
@@ -50,11 +55,19 @@ source <(fzf --zsh)
 # setup zoxide
 eval "$(zoxide init zsh --cmd cd)"
 
+#setup pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
+
+#setup postgres
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
+#setup rancher
+export RANCHER_PATH="$HOME/.rd/bin"
+[[ -d $RANCHER_PATH ]] && export PATH="$RANCHER_PATH:$PATH"
+
+# setup sdkman
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

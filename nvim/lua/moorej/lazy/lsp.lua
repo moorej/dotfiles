@@ -68,7 +68,11 @@ return {
 			},
 		})
 
-		require("mason").setup()
+		require("mason").setup({
+			pip = {
+				install_args = { "--use-feature=truststore" },
+			},
+		})
 		require("mason-lspconfig").setup()
 	end,
 }

@@ -1,26 +1,18 @@
 local wezterm = require("wezterm")
 
--- if you are *NOT* lazy-loading smart-splits.nvim (recommended)
 local function is_vim(pane)
-	-- this is set by the plugin, and unset on ExitPre in Neovim
-	return pane:get_user_vars().IS_NVIM == "true"
+	local process_info = pane:get_foreground_process_info()
+	local process_name = process_info and process_info.name
+
+	return process_name == "nvim" or process_name == "vim"
 end
 
--- if you *ARE* lazy-loading smart-splits.nvim (not recommended)
--- you have to use this instead, but note that this will not work
--- in all cases (e.g. over an SSH connection). Also note that
--- `pane:get_foreground_process_name()` can have high and highly variable
--- latency, so the other implementation of `is_vim()` will be more
--- performant as well.
--- local function is_vim(pane)
---   -- This gsub is equivalent to POSIX basename(3)
---   -- Given "/foo/bar" returns "bar"
---   -- Given "c:\\foo\\bar" returns "bar"
---   local process_name = string.gsub(pane:get_foreground_process_name(), '(.*[/\\])(.*)', '%2')
---   return process_name == 'nvim' or process_name == 'vim'
--- end
-
 local direction_keys = {
+	Left = "h",
+	Down = "j",
+	Up = "k",
+	Right = "l",
+	-- reverse lookup
 	h = "Left",
 	j = "Down",
 	k = "Up",
@@ -58,6 +50,12 @@ local config = {
 		split_nav("move", "j"),
 		split_nav("move", "k"),
 		split_nav("move", "l"),
+        
+		-- resize panes
+		split_nav("resize", "h"),
+		split_nav("resize", "j"),
+		split_nav("resize", "k"),
+		split_nav("resize", "l"),
 
 		-- Split hositontally
 		{ key = "-", mods = "LEADER", action = wezterm.action({ SplitVertical = { domain = "CurrentPaneDomain" } }) },
@@ -77,11 +75,7 @@ local config = {
 		{ key = "z", mods = "LEADER", action = "TogglePaneZoomState" },
 		-- Create new tab
 		{ key = "c", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },
-		-- resize panes
-		split_nav("resize", "h"),
-		split_nav("resize", "j"),
-		split_nav("resize", "k"),
-		split_nav("resize", "l"),
+
 		-- Swap panes
 		{ key = "0", mods = "CTRL", action = wezterm.action.PaneSelect({ mode = "SwapWithActive" }) },
 

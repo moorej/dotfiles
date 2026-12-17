@@ -11,6 +11,7 @@ return {
 			version = "^1.0.0",
 		},
 		"folke/trouble.nvim",
+		"isak102/telescope-git-file-history.nvim",
 	},
 
 	lazy = false,
@@ -44,6 +45,7 @@ return {
 		telescope.load_extension("fzf")
 		telescope.load_extension("live_grep_args")
 		telescope.load_extension("session-lens")
+		telescope.load_extension("git_file_history")
 
 		local builtin = require("telescope.builtin")
 		vim.keymap.set("n", "<leader>b", builtin.buffers, { desc = "Show buffers" })
@@ -56,5 +58,11 @@ return {
 		-- 			end)
 		-- 		end, { desc = "Grep within project" })
 		vim.keymap.set("n", "<leader>vh", builtin.help_tags, { desc = "Search help tags" })
+		vim.keymap.set(
+			"n",
+			"<leader>gh",
+			telescope.extensions.git_file_history.git_file_history,
+			{ desc = "Git file history" }
+		)
 	end,
 }
